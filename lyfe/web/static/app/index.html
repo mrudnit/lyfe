@@ -2370,7 +2370,10 @@ async function startHack() {
     if (!await confirmBox(L('hack_exit'), L('hack_exit_q'), L('hack_exit'))) return;
     hackFinish(false, true);
   };
-  $('#hgo').onclick = hackTap;
+  // on touch, not on release: a click fires 100-300 ms after the finger lands,
+  // and by then the needle has moved on
+  $('#hgo').addEventListener('pointerdown', hackTap);
+  $('#hgo').addEventListener('click', e => { if (e.detail === 0) hackTap(e); });   // keyboard only
   el.querySelector('.hack-lock').addEventListener('pointerdown', hackTap);
   hackLock();
 }
@@ -2381,6 +2384,7 @@ function hackLock() {
   run.el.querySelectorAll('.hack-bar i').forEach((b, k) => { b.className = k < run.i ? 'on' : k === run.i ? 'now' : ''; });
   $('#hzone').setAttribute('d', hackArc(lock.start, lock.start + lock.width, 118));
   run.t0 = performance.now();
+  run.shown = null;      // the time of the frame on screen, what the player is looking at
   run.busy = false;
   const needle = $('#hneedle');
   const frame = now => {
@@ -2389,17 +2393,22 @@ function hackLock() {
     if (t > run.maxTap) { hackMiss(true); return; }
     const angle = ((lock.dir * lock.speed * t) % 360 + 360) % 360;
     needle.setAttribute('transform', `rotate(${angle.toFixed(2)} 150 150)`);
+    run.shown = t;
     run.raf = requestAnimationFrame(frame);
   };
   run.raf = requestAnimationFrame(frame);
 }
 // the same sum the server pays (hack_service.lock_loot): opening + aim + speed
+function hackGrace(run, lock) {
+  const r = run.rule || {};
+  return Math.max(r.grace || 3, lock.speed * (r.grace_sec || 0));
+}
 function hackLoot(run, lock, t, angle) {
   const r = run.rule; if (!r) return run.step * lock.n;
   let pos = ((angle - lock.start) % 360 + 360) % 360; if (pos > 180) pos -= 360;
   const half = lock.width / 2, aim = Math.max(0, 1 - Math.abs(pos - half) / half);
   const turn = 360 / lock.speed, edge = lock.dir === 1 ? lock.start : 360 - lock.start - lock.width;
-  let first = (edge - r.grace) / lock.speed; while (first < r.react) first += turn;
+  let first = (edge - hackGrace(run, lock)) / lock.speed; while (first < r.react) first += turn;
   const lap = Math.max(0, Math.floor((t - first) / turn));
   const fast = lap === 0 ? r.fast * lock.n : lap === 1 ? Math.floor(r.fast * lock.n / 2) : 0;
   return { x: r.base * lock.n + Math.round(r.aim * lock.n * aim) + fast, aim, lap };
@@ -2407,15 +2416,20 @@ function hackLoot(run, lock, t, angle) {
 function hackTap(e) {
   if (e && e.preventDefault) e.preventDefault();
   const run = HACK.run; if (!run || run.busy) return;
-  const t = (performance.now() - run.t0) / 1000;
+  // The tap counts where the needle was drawn when the finger landed, not where
+  // it has got to by the time this code runs: on a phone that gap is a frame or
+  // two, enough to push a fair hit off the edge of a narrow zone.
+  const now = (performance.now() - run.t0) / 1000;
+  const t = Number((run.shown != null && run.shown <= now ? run.shown : now).toFixed(4));
   const lock = run.locks[run.i];
   const angle = ((lock.dir * lock.speed * t) % 360 + 360) % 360;
   const d = ((angle - lock.start) % 360 + 360) % 360;
-  run.taps.push(Number(t.toFixed(4)));
+  const g = hackGrace(run, lock);
+  run.taps.push(t);
   run.busy = true;
   cancelAnimationFrame(run.raf);
-  // the page only predicts; the server's replay is what counts
-  if (d <= lock.width + 3 || d >= 357) {
+  // the page only predicts; the server's replay is what counts (same formula)
+  if (d <= lock.width + g || d >= 360 - g) {
     const got = hackLoot(run, lock, t, angle);
     const x = typeof got === 'number' ? got : got.x;
     run.loot += x;

@@ -796,13 +796,10 @@ async def _gang_json(session: AsyncSession, user: User, event: Event | None) -> 
     my_id = base["gang"] and mine.gang_id
     base["board"] = [
         {"name": r["name"], "loot": r["loot"], "size": r["size"], "place": r["place"], "mine": r["id"] == my_id, "id": r["id"]}
-        for r in board[:10]
+        for r in board
     ]
-    if my_id and not any(r["mine"] for r in base["board"]):
-        r = next(r for r in board if r["id"] == my_id)
-        base["board"].append({"name": r["name"], "loot": r["loot"], "size": r["size"], "place": r["place"], "mine": True, "id": r["id"]})
-    # who is in each gang on the board: first names only, the same ones the radio shows
-    shown = [r["id"] for r in board[:10]] + ([my_id] if my_id else [])
+    # every gang is on the board; who is in each: first names, as on the radio
+    shown = [r["id"] for r in board]
     names = await gang_service.member_names(session, gang_ids=shown)
     for b in base["board"]:
         b["crew"] = names.get(b.pop("id"), [])
@@ -876,7 +873,8 @@ async def hack_start(user: User = Depends(current_user), session: AsyncSession =
         "loot_step": hack_service.LOOT_STEP,
         # the page only previews the loot; finish() replays and pays
         "loot": {"base": hack_service.BASE, "aim": hack_service.AIM, "fast": hack_service.FAST,
-                 "react": hack_service.REACT, "grace": hack_service.GRACE_DEG},
+                 "react": hack_service.REACT, "grace": hack_service.GRACE_DEG,
+                 "grace_sec": hack_service.GRACE_SEC},
     }
 
 

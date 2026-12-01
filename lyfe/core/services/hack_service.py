@@ -40,7 +40,9 @@ LOOT_STEP = BASE                         # kept for older pages
 WIDTH_FIRST, WIDTH_LAST = 60.0, 12.0     # degrees of green
 SPEED_FIRST, SPEED_LAST = 150.0, 540.0   # degrees per second
 SPEED_JITTER = 0.08                      # each lock ±8 %, so no two runs feel the same
-GRACE_DEG = 3.0                          # finger and frame lag
+GRACE_DEG = 3.0                          # at least this much past each edge still counts
+GRACE_SEC = 0.025                        # ...or this long, whichever is wider: finger,
+                                         # touch screen and frame lag on a phone
 MIN_TAP, MAX_TAP = 0.12, 15.0            # seconds; no tap in 15 s is a miss
 REACT = 0.35                             # a pass that starts sooner than this is too quick for anyone
 MAX_RUN = timedelta(minutes=30)
@@ -72,9 +74,16 @@ def needle(lock: Lock, t: float) -> float:
     return (lock.dir * lock.speed * t) % 360.0
 
 
+def grace(lock: Lock) -> float:
+    """Degrees past each edge of the green that still count. Time-based, so a
+    fast needle gets the same 25 ms of slack as a slow one."""
+    return max(GRACE_DEG, lock.speed * GRACE_SEC)
+
+
 def in_zone(lock: Lock, angle: float) -> bool:
     d = (angle - lock.start) % 360.0
-    return d <= lock.width + GRACE_DEG or d >= 360.0 - GRACE_DEG
+    g = grace(lock)
+    return d <= lock.width + g or d >= 360.0 - g
 
 
 def aim(lock: Lock, angle: float) -> float:
@@ -91,7 +100,7 @@ def lap(lock: Lock, t: float) -> int:
     (one that starts after REACT seconds), 1 on the next, and so on."""
     edge = lock.start if lock.dir == 1 else 360.0 - lock.start - lock.width
     turn = 360.0 / lock.speed
-    first = (edge - GRACE_DEG) / lock.speed
+    first = (edge - grace(lock)) / lock.speed
     while first < REACT:
         first += turn
     return max(0, int((t - first) // turn))
