@@ -62,7 +62,7 @@ class Settings(BaseSettings):
     # Банда and the «Взлом» game (docs/lyfe-gta-style.md)
     max_gang_size: int = 5
     # After this moment nobody creates, joins or leaves a gang (ISO, with zone).
-    gang_changes_until: str = "2026-12-01T00:00:00+01:00"
+    gang_changes_until: str = "2026-12-03T23:59:59+01:00"
     # The two gangs with the most loot get in free (scripts/award_game.py).
     gang_free_entry_places: int = 2
     # Leaving a gang is allowed this many times per party (in, out, into another,
