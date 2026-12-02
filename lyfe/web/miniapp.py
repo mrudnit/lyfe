@@ -869,12 +869,13 @@ async def hack_start(user: User = Depends(current_user), session: AsyncSession =
         "status": "OK",
         "id": game.id,
         "max_tap": hack_service.MAX_TAP,
+        "min_tap": hack_service.MIN_TAP,
         "locks": [lock.__dict__ for lock in hack_service.locks(game.seed)],
         "loot_step": hack_service.LOOT_STEP,
         # the page only previews the loot; finish() replays and pays
         "loot": {"base": hack_service.BASE, "aim": hack_service.AIM, "fast": hack_service.FAST,
                  "react": hack_service.REACT, "grace": hack_service.GRACE_DEG,
-                 "grace_sec": hack_service.GRACE_SEC},
+                 "grace_sec": hack_service.GRACE_SEC, "lag": hack_service.LAG},
     }
 
 

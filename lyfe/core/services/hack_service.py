@@ -43,6 +43,9 @@ SPEED_JITTER = 0.08                      # each lock ±8 %, so no two runs feel 
 GRACE_DEG = 3.0                          # at least this much past each edge still counts
 GRACE_SEC = 0.025                        # ...or this long, whichever is wider: finger,
                                          # touch screen and frame lag on a phone
+LAG = 0.07                               # the screen shows the needle a frame or
+                                         # three late: if it was in the green this
+                                         # long before the tap, the tap counts
 MIN_TAP, MAX_TAP = 0.12, 15.0            # seconds; no tap in 15 s is a miss
 REACT = 0.35                             # a pass that starts sooner than this is too quick for anyone
 MAX_RUN = timedelta(minutes=30)
@@ -81,9 +84,14 @@ def grace(lock: Lock) -> float:
 
 
 def in_zone(lock: Lock, angle: float) -> bool:
+    """The needle at this angle is in the green or within the grace of it,
+    or was there in the last LAG seconds (what the player still saw on screen)."""
     d = (angle - lock.start) % 360.0
     g = grace(lock)
-    return d <= lock.width + g or d >= 360.0 - g
+    back = lock.speed * LAG              # how far the needle ran in that time
+    if lock.dir == 1:                    # it leaves the zone past width
+        return d <= lock.width + g + back or d >= 360.0 - g
+    return d <= lock.width + g or d >= 360.0 - g - back   # it leaves below start
 
 
 def aim(lock: Lock, angle: float) -> float:
