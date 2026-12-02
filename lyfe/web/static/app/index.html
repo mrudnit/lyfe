@@ -637,30 +637,34 @@
   .vradio li.lead .vr-t { font-family: var(--v-head); font-weight: 800; font-size: 18px; white-space: normal; }
   .vradio li.lead .vr-a { color: rgba(26,11,46,.7); }
   .vradio li.lead .vr-a b { color: var(--v-pink); }
-  .vradio li.lead .vr-fire { color: #0F6B4F; }
+  .vradio li.lead .vr-fire { color: var(--v-ink); }
   .vradio li.lead .vr-fire span { color: var(--v-ink); }
-  .vradio li.lead .vr-fire:disabled { color: rgba(26,11,46,.35); }
+  
   .vradio li.lead .vr-fire.on { color: #0F6B4F; filter: none; }
   .vr-tx { flex: 1; min-width: 0; }
   .vr-t { font-weight: 700; font-size: 18px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .vr-a { font-size: 14px; color: rgba(255,241,220,.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
   .vr-a b { color: var(--v-sun); font-weight: 600; margin-right: 8px; }
-  .vr-fire { display: inline-flex; align-items: center; gap: 6px; min-width: 64px; min-height: 48px; justify-content: flex-end; color: var(--v-cash); }
+  .vr-fire { display: inline-flex; align-items: center; gap: 6px; min-width: 64px; min-height: 48px; justify-content: flex-end; color: var(--v-sand); }
   /* the flame's drawing sits low in its box: lift it so its bottom meets the digit's baseline */
   .vr-fire svg { display: block; width: 20px; height: 20px; fill: currentColor; transform: translateY(-2px); }
   .vr-fire span { display: block; min-width: 1.2em; font-family: var(--v-head); font-weight: 800; font-size: 17px; line-height: 1; color: var(--v-sand); }
-  .vr-fire:disabled { color: rgba(255,241,220,.3); }
+  .vr-fire:disabled svg { opacity: .35; }
   .vradio li.lead + li { border-top: 0; }
   /* «В розыск»: the wanted star, red, its count beside it */
-  .vr-wanted { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 48px; min-height: 48px; color: rgba(255,241,220,.5); }
+  .vr-wanted { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 48px; min-height: 48px; color: var(--v-sand); }
   .vr-wanted svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; }
-  .vr-wanted span { font-family: var(--v-head); font-weight: 800; font-size: 14px; line-height: 1; color: var(--wanted-red, #FF3B3B); }
-  .vr-wanted:disabled { opacity: .35; }
-  .vr-wanted.on, .vr-wanted.on:disabled { opacity: 1; color: #FF3B3B; }
+  .vr-wanted span { font-family: var(--v-head); font-weight: 800; font-size: 14px; line-height: 1; color: rgba(255,241,220,.8); }
+  .vr-wanted:disabled svg { opacity: .35; }
+  .vr-wanted.on, .vr-wanted.on:disabled { color: #FF3B3B; }
+  .vr-wanted.on svg { opacity: 1; }
+  .vr-wanted.on span { color: #FF3B3B; }
   .vr-wanted.on svg { fill: currentColor; }
-  .vradio li.lead .vr-wanted { color: rgba(26,11,46,.5); }
-  .vradio li.lead .vr-wanted.on { color: #D71F1F; }
+  .vradio li.lead .vr-wanted { color: var(--v-ink); }
+  .vradio li.lead .vr-wanted span { color: rgba(26,11,46,.75); }
+  .vradio li.lead .vr-wanted.on, .vradio li.lead .vr-wanted.on span { color: #D71F1F; }
   .vr-fire.on, .vr-fire.on:disabled { color: var(--v-cash); filter: drop-shadow(0 0 6px rgba(124,255,107,.6)); }
+  .vr-fire.on svg { opacity: 1; }
   .vlink { margin-top: 14px; min-height: 44px; font-weight: 600; font-size: 15px; color: var(--v-sun); border-bottom: 2px solid var(--v-sun); padding: 0; }
   .vempty { margin-top: 12px; font-size: 15px; color: rgba(255,241,220,.65); }
 
@@ -778,11 +782,11 @@
   .vchart li.lead .ta { font-size: 15px; }
   .vchart li.lead .veq { grid-area: eq; }
   .vchart li.lead .vacts { grid-area: act; justify-self: end; }
-  .vchart li.lead .vr-fire { min-height: 52px; padding: 0 16px; border-radius: 0; background: var(--v-cash); color: var(--v-ink); gap: 8px; }
-  .vchart li.lead .vr-fire span { color: var(--v-ink); }
-  .vchart li.lead .vr-fire:disabled { background: rgba(255,241,220,.12); color: rgba(255,241,220,.5); }
-  .vchart li.lead .vr-fire:disabled span { color: var(--v-sand); }
-  .vchart li.lead .vr-fire.on { background: var(--v-cash); color: var(--v-ink); }
+  .vchart li.lead .vr-fire { min-height: 52px; padding: 0 16px; border-radius: 0; background: none; border: 2px solid var(--v-sand); color: var(--v-sand); gap: 8px; }
+  .vchart li.lead .vr-fire span { color: var(--v-sand); }
+  .vchart li.lead .vr-fire:disabled { border-color: rgba(255,241,220,.25); }
+    .vchart li.lead .vr-fire.on { background: var(--v-cash); border-color: var(--v-cash); color: var(--v-ink); filter: none; }
+  .vchart li.lead .vr-fire.on span { color: var(--v-ink); }
   .vacts { display: flex; align-items: center; gap: 4px; flex: none; }
   .veq { display: none; align-items: flex-end; gap: 3px; height: 22px; }
   .vchart li.lead .veq { display: flex; }
@@ -1138,8 +1142,8 @@ const GTA = {
     babki_h: 'Твои бабки', boost_nm: 'Буст своего трека',
     add_t: 'Заказать трек', add_s: 'До {n} треков на {d}', slots_left: 'Осталось {l} из {m}', added_h: 'Трек в эфире',
     top_s: 'Жми «Огонь», и трек поднимется', top_counts: 'Огонь {v} из {vm}, розыск {d} из {dm}, буст {b} из {bm}',
-    lg_fire_h: 'Огонь: осталось {n} из {m}', lg_fire: 'Трек качает? Жми огонь, и он поднимется в эфире.',
-    lg_want_h: 'В розыск: осталось {n} из {m}', lg_want: 'Не заходит? Жми звезду, и трек опустится. На свой трек нельзя, на один трек либо огонь, либо розыск.',
+    lg_fire_h: 'Огонь: осталось {n} из {m}', lg_fire: 'Трек качает? Жми огонь, и он поднимется в эфире. Число рядом: сколько огней у трека. Зелёный огонь значит, что его дал ты.',
+    lg_want_h: 'В розыск: осталось {n} из {m}', lg_want: 'Не заходит? Жми звезду, и трек опустится. Число рядом: сколько раз трек сдали в розыск. Красная звезда значит, что сдал ты. На свой трек нельзя, на один трек либо огонь, либо розыск.',
     lg_boost_h: 'Буст: осталось {n} из {m}', lg_boost: 'Только на свой трек: сразу поднимает его выше. Стоит {c} баллов.',
     hud_help: 'Сверху справа: $ это твои баллы LYFE, звёзды показывают, сколько вечеринок LYFE ты прошёл, максимум 5.', boost_btn: 'Буст', more_btn: 'Показать ещё',
     me_s: 'Всё, что LYFE PD знает о тебе', me_case: 'Дело № {id}', me_wanted: 'Розыск: {n} {w} на LYFEPARTY', nights_f: ['ночь', 'ночи', 'ночей'],
@@ -1210,8 +1214,8 @@ const GTA = {
     babki_h: 'Твої бабки', boost_nm: 'Буст свого треку',
     add_t: 'Замовити трек', add_s: 'До {n} треків на {d}', slots_left: 'Залишилось {l} з {m}', added_h: 'Трек в ефірі',
     top_s: 'Тисни «Вогонь», і трек підніметься', top_counts: 'Вогонь {v} з {vm}, розшук {d} з {dm}, буст {b} з {bm}',
-    lg_fire_h: 'Вогонь: лишилось {n} з {m}', lg_fire: 'Трек качає? Тисни вогонь, і він підніметься в ефірі.',
-    lg_want_h: 'У розшук: лишилось {n} з {m}', lg_want: 'Не заходить? Тисни зірку, і трек опуститься. На свій трек не можна, на один трек або вогонь, або розшук.',
+    lg_fire_h: 'Вогонь: лишилось {n} з {m}', lg_fire: 'Трек качає? Тисни вогонь, і він підніметься в ефірі. Число поруч: скільки вогнів у треку. Зелений вогонь означає, що його дав ти.',
+    lg_want_h: 'У розшук: лишилось {n} з {m}', lg_want: 'Не заходить? Тисни зірку, і трек опуститься. Число поруч: скільки разів трек здали в розшук. Червона зірка означає, що здав ти. На свій трек не можна, на один трек або вогонь, або розшук.',
     lg_boost_h: 'Буст: лишилось {n} з {m}', lg_boost: 'Лише на свій трек: одразу піднімає його вище. Коштує {c} балів.',
     hud_help: 'Угорі праворуч: $ це твої бали LYFE, зірки показують, скільки вечірок LYFE ти пройшов, максимум 5.', boost_btn: 'Буст', more_btn: 'Показати ще',
     me_s: 'Усе, що LYFE PD знає про тебе', me_case: 'Справа № {id}', me_wanted: 'Розшук: {n} {w} на LYFEPARTY', nights_f: ['ніч', 'ночі', 'ночей'],
@@ -1569,7 +1573,7 @@ function renderHomeRadio() {
     return `<li class="${[i === 0 ? 'lead' : '', played ? 'played' : ''].join(' ').trim()}">
       <div class="vr-tx"><div class="vr-t">${esc(it.title)}</div><div class="vr-a">${it.mine ? `<b>${esc(L('you'))}</b>` : ''}${esc(it.artist)}</div></div>
       ${it.mine ? '' : `<button class="vr-wanted${it.disliked ? ' on' : ''}" data-hdis="${i}" ${canDislike(it, open) ? '' : 'disabled'} aria-label="${esc(L('dis_btn'))}">${STAR}${it.dislikes ? `<span class="num">${it.dislikes}</span>` : ''}</button>`}
-      <button class="vr-fire${it.voted ? ' on' : ''}" data-hvote="${i}" ${canVote ? '' : 'disabled'} aria-label="${esc(L('fire'))}">${FIRE}<span class="num">${it.score}</span></button>
+      <button class="vr-fire${it.voted ? ' on' : ''}" data-hvote="${i}" ${canVote ? '' : 'disabled'} aria-label="${esc(L('fire'))}">${FIRE}<span class="num">${fires(it)}</span></button>
     </li>`;
   }).join('')}</ul>
   <button class="vlink" id="homeRadioAll">${esc(L('radio_all'))}</button>`;
@@ -1865,7 +1869,7 @@ function renderTop() {
     const canVote = open && !played && !it.mine && !it.voted && !it.disliked && tonight().votes_used < rules().votes_max;
     const canBoost = open && !played && it.mine && boostsLeft > 0;
     const wanted = it.mine ? '' : `<button class="vr-wanted${it.disliked ? ' on' : ''}" data-dis="${i}" ${canDislike(it, open) ? '' : 'disabled'} aria-label="${esc(L('dis_btn'))}">${STAR}${it.dislikes ? `<span class="num">${it.dislikes}</span>` : ''}</button>`;
-    const fire = `<button class="vr-fire${it.voted ? ' on' : ''}" data-vote="${i}" ${canVote ? '' : 'disabled'} aria-label="${esc(L('fire'))}">${FIRE}<span class="num">${it.score}</span></button>`;
+    const fire = `<button class="vr-fire${it.voted ? ' on' : ''}" data-vote="${i}" ${canVote ? '' : 'disabled'} aria-label="${esc(L('fire'))}">${FIRE}<span class="num">${fires(it)}</span></button>`;
     const boost = it.mine ? `<button class="vboost" data-boost="${i}" ${canBoost ? '' : 'disabled'}>${esc(L('boost_btn'))}<small class="num">−$ ${c}</small></button>` : '';
     return `<li class="${[lead ? 'lead' : '', played ? 'played' : ''].join(' ').trim()}">
       <span class="pos num">${it.position}</span>
@@ -1913,6 +1917,8 @@ async function doDislike(item, button) {
     afterVote();
   }
 }
+// the flame counts fires (the order itself plus every «Огонь»); the star counts «В розыск»
+function fires(it) { return (it.requests || 0) + (it.votes || 0); }
 function canDislike(it, open) {
   return open && it.status !== 'PLAYED' && !it.mine && !it.voted && !it.disliked && (tonight().dislikes_used || 0) < (rules().dislikes_max || 0);
 }
@@ -2365,15 +2371,17 @@ async function startHack() {
     <div class="hack-cash num" id="hcash">$ 0</div>
     <div class="hack-go"><button class="vbtn" id="hgo">${esc(L('hack_btn'))}</button></div>`;
   document.body.appendChild(el);
-  const run = HACK.run = { id: res.id, locks: res.locks, step: res.loot_step, rule: res.loot, maxTap: res.max_tap, i: 0, taps: [], t0: 0, raf: 0, el, busy: false, loot: 0 };
+  const run = HACK.run = { id: res.id, locks: res.locks, step: res.loot_step, rule: res.loot, maxTap: res.max_tap, minTap: res.min_tap || 0.12, i: 0, taps: [], t0: 0, raf: 0, el, busy: false, loot: 0 };
   $('#hx').onclick = async () => {
     if (!await confirmBox(L('hack_exit'), L('hack_exit_q'), L('hack_exit'))) return;
     hackFinish(false, true);
   };
   // on touch, not on release: a click fires 100-300 ms after the finger lands,
   // and by then the needle has moved on
+  // no click handler: on some phones a long press sends a late click that would
+  // land on the next lock as a second tap. The keyboard gets its own keys.
   $('#hgo').addEventListener('pointerdown', hackTap);
-  $('#hgo').addEventListener('click', e => { if (e.detail === 0) hackTap(e); });   // keyboard only
+  $('#hgo').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) hackTap(e); });
   el.querySelector('.hack-lock').addEventListener('pointerdown', hackTap);
   hackLock();
 }
@@ -2384,7 +2392,7 @@ function hackLock() {
   run.el.querySelectorAll('.hack-bar i').forEach((b, k) => { b.className = k < run.i ? 'on' : k === run.i ? 'now' : ''; });
   $('#hzone').setAttribute('d', hackArc(lock.start, lock.start + lock.width, 118));
   run.t0 = performance.now();
-  run.shown = null;      // the time of the frame on screen, what the player is looking at
+  run.frames = [];       // when each recent frame was drawn: what the player is looking at
   run.busy = false;
   const needle = $('#hneedle');
   const frame = now => {
@@ -2393,7 +2401,7 @@ function hackLock() {
     if (t > run.maxTap) { hackMiss(true); return; }
     const angle = ((lock.dir * lock.speed * t) % 360 + 360) % 360;
     needle.setAttribute('transform', `rotate(${angle.toFixed(2)} 150 150)`);
-    run.shown = t;
+    run.frames.push(t); if (run.frames.length > 8) run.frames.shift();
     run.raf = requestAnimationFrame(frame);
   };
   run.raf = requestAnimationFrame(frame);
@@ -2402,6 +2410,12 @@ function hackLock() {
 function hackGrace(run, lock) {
   const r = run.rule || {};
   return Math.max(r.grace || 3, lock.speed * (r.grace_sec || 0));
+}
+// mirrors hack_service.in_zone: the grace, plus LAG seconds behind the needle
+function hackIn(run, lock, angle) {
+  const d = ((angle - lock.start) % 360 + 360) % 360;
+  const g = hackGrace(run, lock), back = lock.speed * ((run.rule && run.rule.lag) || 0);
+  return lock.dir === 1 ? d <= lock.width + g + back || d >= 360 - g : d <= lock.width + g || d >= 360 - g - back;
 }
 function hackLoot(run, lock, t, angle) {
   const r = run.rule; if (!r) return run.step * lock.n;
@@ -2419,17 +2433,23 @@ function hackTap(e) {
   // The tap counts where the needle was drawn when the finger landed, not where
   // it has got to by the time this code runs: on a phone that gap is a frame or
   // two, enough to push a fair hit off the edge of a narrow zone.
-  const now = (performance.now() - run.t0) / 1000;
-  const t = Number((run.shown != null && run.shown <= now ? run.shown : now).toFixed(4));
+  // The moment the finger landed (the event's own time, not when this code got
+  // to run), then the last frame drawn by then.
+  const pnow = performance.now();
+  const ts = e && e.timeStamp > run.t0 && e.timeStamp <= pnow ? e.timeStamp : pnow;
+  const touch = (ts - run.t0) / 1000;
+  let shown = null;
+  for (const f of run.frames) if (f <= touch) shown = f;
+  const t = Number((shown != null ? shown : touch).toFixed(4));
+  // a tap as the lock appears is the finger still on its way from the last one: ignore it
+  if (t < run.minTap) return;
   const lock = run.locks[run.i];
   const angle = ((lock.dir * lock.speed * t) % 360 + 360) % 360;
-  const d = ((angle - lock.start) % 360 + 360) % 360;
-  const g = hackGrace(run, lock);
   run.taps.push(t);
   run.busy = true;
   cancelAnimationFrame(run.raf);
   // the page only predicts; the server's replay is what counts (same formula)
-  if (d <= lock.width + g || d >= 360 - g) {
+  if (hackIn(run, lock, angle)) {
     const got = hackLoot(run, lock, t, angle);
     const x = typeof got === 'number' ? got : got.x;
     run.loot += x;
