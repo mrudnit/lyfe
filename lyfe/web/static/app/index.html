@@ -892,6 +892,13 @@
   .vgboard li.me { margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); background: var(--v-sand); color: var(--v-ink); border: 0; }
   .vgboard li.me .pos { color: var(--v-ink); } .vgboard li.me b { color: var(--v-palm); }
   .vgboard li.win .pos { color: var(--v-sun); }
+  /* announced winners: a gold bar down the left, the label under the name */
+  .vgboard li.champ { margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); border-left: 6px solid var(--v-sun); background: rgba(255,210,63,.12); }
+  .vgboard li.champ.me { background: var(--v-sand); }
+  .vgboard li.champ .pos { font-size: 20px; text-shadow: 0 0 12px rgba(255,210,63,.55); }
+  .vgboard .n em { display: block; white-space: normal; margin-top: 3px; font: 800 12px/1.2 var(--v-head); font-style: normal; color: var(--v-sun); }
+  .vgboard li.me .n em { color: #8A5A00; }
+  .vmywin { margin: 4px 0 18px; font-size: 16px; }
   .vprize { margin-top: 12px; padding: 12px 14px; border-left: 6px solid var(--v-sun); background: rgba(255,210,63,.1); font-weight: 600; font-size: 15px; line-height: 1.4; }
   .vform { margin-top: 20px; }
   .vform .vbtn { margin-top: 12px; }
@@ -1162,6 +1169,8 @@ const GTA = {
     gang_create_h: 'Своя банда', gang_name_ph: 'Название банды', gang_create_btn: 'Создать', gang_join_h: 'Есть код от друга?', gang_code_ph: 'Код из ссылки', gang_join_btn: 'Вступить',
     gang_free_slot: 'Свободно', gang_call: 'Позвать', gang_hack: 'Взломать', gang_invite: 'Позвать в банду', gang_leave: 'Выйти из банды',
     gang_leave_q: 'Выйти из банды «{g}»? Банду можно сменить только один раз: из следующей уже не выйдешь. Твоя добыча останется здесь, в новой банде начнёшь с нуля.', gang_stay: 'Ты уже менял банду, теперь ты в ней до конца.', g_MOVE_USED: 'Банду можно сменить только один раз. Ты уже менял.', gang_board_h: 'Рейтинг банд', gang_board_empty: 'Пока ни одной банды. Стань первой.',
+    gang_won_h: 'Итоги', gang_won: 'Победили {g}. Вся банда проходит на {d} бесплатно, покажи LYFE PASS на входе.', gang_and: ' и ',
+    gang_winner: 'Победили, вход бесплатный', gang_my_win: 'Твоя банда выиграла. Вход на {d} бесплатный, покажи LYFE PASS на входе.',
     gang_prize_h: 'За что играем', gang_prize: 'Топ-{n} банды по добыче проходят на {d} бесплатно. Всей бандой.', gang_place: '{p} место из {t}', gang_no_place: 'пока без места',
     gang_locked: 'Состав банд закрыт. Менять уже нельзя.', gang_until: 'Банду можно менять до {d}.', gang_you: 'ты', gang_share: 'Го в мою банду «{g}» на Grand Theft Lyfe',
     gang_loot_rule: 'Добыча банды: сумма лучших взломов всех в банде, сыгранных за эту банду. Чем ближе к центру зелёного и чем быстрее жмёшь, тем больше денег.', gang_no_event: 'Банды собираются под вечеринку. Ждём дату.',
@@ -1235,6 +1244,8 @@ const GTA = {
     gang_create_h: 'Своя банда', gang_name_ph: 'Назва банди', gang_create_btn: 'Створити', gang_join_h: 'Є код від друга?', gang_code_ph: 'Код із посилання', gang_join_btn: 'Вступити',
     gang_free_slot: 'Вільно', gang_call: 'Покликати', gang_hack: 'Зламати', gang_invite: 'Покликати в банду', gang_leave: 'Вийти з банди',
     gang_leave_q: 'Вийти з банди «{g}»? Банду можна змінити лише один раз: з наступної вже не вийдеш. Твоя здобич залишиться тут, у новій банді почнеш з нуля.', gang_stay: 'Ти вже змінював банду, тепер ти в ній до кінця.', g_MOVE_USED: 'Банду можна змінити лише один раз. Ти вже змінював.', gang_board_h: 'Рейтинг банд', gang_board_empty: 'Поки жодної банди. Стань першою.',
+    gang_won_h: 'Підсумки', gang_won: 'Перемогли {g}. Уся банда проходить на {d} безкоштовно, покажи LYFE PASS на вході.', gang_and: ' і ',
+    gang_winner: 'Перемогли, вхід безкоштовний', gang_my_win: 'Твоя банда виграла. Вхід на {d} безкоштовний, покажи LYFE PASS на вході.',
     gang_prize_h: 'За що граємо', gang_prize: 'Топ-{n} банди за здобиччю проходять на {d} безкоштовно. Усією бандою.', gang_place: '{p} місце з {t}', gang_no_place: 'поки без місця',
     gang_locked: 'Склад банд закрито. Змінювати вже не можна.', gang_until: 'Банду можна змінити до {d}.', gang_you: 'ти', gang_share: 'Го в мою банду «{g}» на Grand Theft Lyfe',
     gang_loot_rule: 'Здобич банди: сума найкращих зламів усіх у банді, зіграних за цю банду. Що ближче до центру зеленого і що швидше тиснеш, то більше грошей.', gang_no_event: 'Банди збираються під вечірку. Чекаємо дату.',
@@ -2241,11 +2252,18 @@ async function renderGang() {
 function drawGang() {
   const g = S.gang;
   if (!g.event) { view.innerHTML = viceScreen(L('tab_gang'), gangSub(g), say(L('gang_no_event'), '')); return; }
-  const prize = `<h2 class="vh">${esc(L('gang_prize_h'))}</h2>
+  // once the results are announced the winners are fixed (server: Gang.prize_place)
+  const winners = g.winners || [];
+  const decided = winners.length > 0;
+  const prize = decided
+    ? `<h2 class="vh">${esc(L('gang_won_h'))}</h2>
+    <p class="vprize">${esc(L('gang_won', { g: winners.map(w => '«' + w + '»').join(L('gang_and')), d: g.event.date }))}</p>`
+    : `<h2 class="vh">${esc(L('gang_prize_h'))}</h2>
     <p class="vprize">${esc(L('gang_prize', { n: g.free_places, d: g.event.date }))}</p>
     <p class="vnote">${esc(L('gang_loot_rule'))}</p>`;
-  const board = g.board.length ? `<ol class="vgboard">${g.board.map(b => `<li class="${[b.mine ? 'me' : '', b.place <= g.free_places && b.loot > 0 ? 'win' : ''].join(' ').trim()}">
-      <span class="pos num">${b.place}</span><span class="n">${esc(b.name)}${b.crew && b.crew.length ? `<small>${esc(b.crew.join(', '))}</small>` : ''}</span><b class="num">$ ${fmtMoney(b.loot)}</b></li>`).join('')}</ol>`
+  const won = b => decided ? !!b.prize : b.place <= g.free_places && b.loot > 0;
+  const board = g.board.length ? `<ol class="vgboard">${g.board.map(b => `<li class="${[b.mine ? 'me' : '', won(b) ? 'win' : '', decided && b.prize ? 'champ' : ''].join(' ').trim()}">
+      <span class="pos num">${b.place}</span><span class="n">${esc(b.name)}${decided && b.prize ? `<em>${esc(L('gang_winner'))}</em>` : ''}${b.crew && b.crew.length ? `<small>${esc(b.crew.join(', '))}</small>` : ''}</span><b class="num">$ ${fmtMoney(b.loot)}</b></li>`).join('')}</ol>`
     : `<p class="vnote">${esc(L('gang_board_empty'))}</p>`;
   const hackInfo = g.hack.open
     ? `<p class="vnote">${esc(L('hack_best', { b: fmtMoney(g.hack.best) }))}. ${esc(g.hack.attempts_total_left ? L('hack_left', { n: g.hack.attempts_left, d: g.hack.per_day, t: g.hack.attempts_total_left, all: g.hack.total }) : L('hack_no_left'))}</p>`
@@ -2285,8 +2303,8 @@ function drawGang() {
         <span class="nm">${esc(m.name)}${m.me ? `, ${esc(L('gang_you'))}` : ''}</span><span class="sc num">$ ${fmtMoney(m.best)}</span></li>`;
     }).join('');
     const full = gang.members.length >= g.max;
-    body = `<div class="vgang-name"><h2>${esc(gang.name)}</h2>
-        <div><b class="num">$ ${fmtMoney(gang.loot)}</b><span>${gang.place ? esc(L('gang_place', { p: gang.place, t: g.gangs_total })) : esc(L('gang_no_place'))}</span></div></div>
+    body = `${gang.prize ? `<p class="vprize vmywin">${esc(L('gang_my_win', { d: g.event.date }))}</p>` : ''}<div class="vgang-name"><h2>${esc(gang.name)}</h2>
+        <div><b class="num">$ ${fmtMoney(gang.loot)}</b><span>${gang.prize ? esc(L('gang_winner')) : gang.place ? esc(L('gang_place', { p: gang.place, t: g.gangs_total })) : esc(L('gang_no_place'))}</span></div></div>
       <ul class="vcrew">${crew}</ul>
       <div class="vacts2">${g.hack.open ? `<button class="vbtn" id="ghack">${esc(L('gang_hack'))}</button>` : ''}
         ${!full && !g.locked ? `<button class="vbtn sand" data-invite>${esc(L('gang_invite'))}</button>` : ''}</div>

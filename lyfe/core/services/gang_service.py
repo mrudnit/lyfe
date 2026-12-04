@@ -281,25 +281,26 @@ async def member_names(session: AsyncSession, *, gang_ids: list[int]) -> dict[in
 
 async def ranking(session: AsyncSession, *, event_id: int, limit: int | None = 10) -> list[dict]:
     """Gangs by loot (sum of members' best «Взлом» runs). Equal loot: the gang
-    that got there first wins, then the older gang."""
+    that got there first wins, then the older gang. Once the winners are
+    announced (Gang.prize_place) they come first, in their prize order."""
     from lyfe.core.services import hack_service
 
     best = hack_service.best_runs_subquery(event_id)
     loot = func.coalesce(func.sum(best.c.score), 0)
     reached = func.max(best.c.reached_at)
     q = (
-        select(Gang.id, Gang.name, Gang.created_at, func.count(GangMember.id).label("size"), loot.label("loot"))
+        select(Gang.id, Gang.name, Gang.created_at, Gang.prize_place, func.count(GangMember.id).label("size"), loot.label("loot"))
         .join(GangMember, GangMember.gang_id == Gang.id)
         .outerjoin(best, (best.c.user_id == GangMember.user_id) & (best.c.gang_id == GangMember.gang_id))
         .where(Gang.event_id == event_id)
         .group_by(Gang.id)
-        .order_by(loot.desc(), reached.asc().nulls_last(), Gang.created_at.asc(), Gang.id.asc())
+        .order_by(Gang.prize_place.asc().nulls_last(), loot.desc(), reached.asc().nulls_last(), Gang.created_at.asc(), Gang.id.asc())
     )
     if limit:
         q = q.limit(limit)
     rows = (await session.execute(q)).all()
     return [
-        {"id": r.id, "name": r.name, "size": int(r.size), "loot": int(r.loot), "place": i}
+        {"id": r.id, "name": r.name, "size": int(r.size), "loot": int(r.loot), "place": i, "prize": r.prize_place}
         for i, r in enumerate(rows, start=1)
     ]
 
@@ -308,15 +309,34 @@ async def gang_count(session: AsyncSession, *, event_id: int) -> int:
     return int(await session.scalar(select(func.count(Gang.id)).where(Gang.event_id == event_id)) or 0)
 
 
-async def award_free_entries(session: AsyncSession, *, event: Event) -> list[tuple[User, str, int]]:
-    """Everyone in the top gangs gets free entry, once: a PRIZE ticket on their
-    LYFE PASS for this event. A gang with no loot wins nothing."""
+async def find_by_names(session: AsyncSession, *, event_id: int, names: list[str]) -> list[Gang | str]:
+    """Gangs of this party by name (any case, spaces squeezed); a name that
+    matches none comes back as the string itself."""
+    out: list[Gang | str] = []
+    for name in names:
+        key = _key(clean_name(name) or name)
+        gang = await session.scalar(select(Gang).where(Gang.event_id == event_id, Gang.name_key == key))
+        out.append(gang if gang is not None else name)
+    return out
+
+
+async def award_free_entries(
+    session: AsyncSession, *, event: Event, gangs: list[Gang] | None = None
+) -> list[tuple[User, str, int]]:
+    """Everyone in the winning gangs gets free entry, once: a PRIZE ticket on
+    their LYFE PASS for this event. The winners are the given gangs, in that
+    order (the results as announced), or else the top of the board; a top gang
+    with no loot wins nothing. Each winner keeps its place in Gang.prize_place."""
     from lyfe.core.services import season_service
 
+    if gangs:
+        rows = [{"id": g.id, "name": g.name, "place": i} for i, g in enumerate(gangs, start=1)]
+    else:
+        rows = [r for r in await ranking(session, event_id=event.id, limit=settings.gang_free_entry_places) if r["loot"] > 0]
     won = []
-    for row in await ranking(session, event_id=event.id, limit=settings.gang_free_entry_places):
-        if row["loot"] <= 0:
-            continue
+    for row in rows:
+        gang = await session.get(Gang, row["id"])
+        gang.prize_place = row["place"]
         for member, user in await members(session, gang_id=row["id"]):
             # ticket codes are unique per provider: the person and the party make it theirs
             code = f"Банда «{row['name']}» #{row['place']} · LYFE {user.lyfe_id}-{event.id}"[:128]

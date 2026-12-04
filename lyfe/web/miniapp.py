@@ -770,6 +770,7 @@ async def _gang_json(session: AsyncSession, user: User, event: Event | None) -> 
     }
     board = await gang_service.ranking(session, event_id=event.id, limit=None)
     base["gangs_total"] = len(board)
+    base["winners"] = [r["name"] for r in board if r["prize"]]
     mine = await gang_service.membership(session, user_id=user.id, event_id=event.id)
     if mine is not None:
         gang = await session.get(Gang, mine.gang_id)
@@ -789,13 +790,14 @@ async def _gang_json(session: AsyncSession, user: User, event: Event | None) -> 
             "members": crew,
             "loot": row["loot"] if row else 0,
             "place": row["place"] if row else None,
+            "prize": row["prize"] if row else None,
             "my_role": mine.role,
             "public": gang.is_public,
         }
         base["hack"]["best"] = next((m["best"] for m in crew if m["me"]), 0)
     my_id = base["gang"] and mine.gang_id
     base["board"] = [
-        {"name": r["name"], "loot": r["loot"], "size": r["size"], "place": r["place"], "mine": r["id"] == my_id, "id": r["id"]}
+        {"name": r["name"], "loot": r["loot"], "size": r["size"], "place": r["place"], "prize": r["prize"], "mine": r["id"] == my_id, "id": r["id"]}
         for r in board
     ]
     # every gang is on the board; who is in each: first names, as on the radio

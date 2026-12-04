@@ -7,7 +7,7 @@ the unique constraints are the last line if two taps race anyway.
 """
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, String, UniqueConstraint, text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from lyfe.models.base import Base, PKMixin, TimestampMixin
@@ -38,6 +38,9 @@ class Gang(PKMixin, TimestampMixin, Base):
     # the leader opened the gang to anyone: it shows in «Банды ищут людей» and
     # «Найти банду» can put a stranger in it
     is_public: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=text("false"))
+    # set when the results are announced (scripts/award_game.py): 1, 2… The
+    # winners stay winners and on top of the board, whatever the loot does later.
+    prize_place: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 class GangLeave(PKMixin, TimestampMixin, Base):
